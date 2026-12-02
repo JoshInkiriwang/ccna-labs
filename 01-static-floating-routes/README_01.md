@@ -3,7 +3,7 @@
 **Exam domain (v2.0):** IP Routing | **Tool:** Cisco Packet Tracer
 
 ### Topology
-![topology](topology.png)
+![topology](Lab01_Topology.png)
 
 | Link | Network |
 |---|---|
