@@ -41,11 +41,16 @@ Understand how static and floating static routes behaves, and what they cannot d
 - __Cause:__ The floating route has a higher AD, so it is only installed if the primary route disappears.
 
 ### C. Failover (shut Gi0/0 on R1)
-- **Prediction: **
-- **Result: **
-
+- __Prediction:__ With the primary link down, the AD 200 route via 10.0.13.2 would be installed.
+- __Result:__
+  ```
+  R1#show ip route static 
+  S    192.168.3.0/24 [200/0] via 10.0.13.2
+  ```
+- __Cause:__ When the next hop of the AD 1 route became unreachable, IOS removed it from the table and the floating static route took over. After `no shutdown`, the floating route disappeared again.
+  
 ### D. Asymmetric routing and blackhole
-- **Result: **
+- __Setup:__ R1 and R3 each use R2 as the primary path (AD 1), and the direct R1-R3 link as a floating backup (AD 200). R2 has static routes to both LANs. Gi0/0 on R1 is shutdown.
 - **Cause: **
 - **How I read it: **
 
