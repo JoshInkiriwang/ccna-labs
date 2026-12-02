@@ -1,2 +1,2 @@
 # ccna-labs
-CCNA 200-301 hands-on labs with configs and troubleshooting write-ups (Packet Tracer, CML)
+Hi, I am Josh, I worked as network instructor for several years. This repo intended for CCNA preparation and portfolio toward network engineer role.
