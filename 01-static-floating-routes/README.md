@@ -24,11 +24,11 @@ Understand how static and floating static routes behaves, and what they cannot d
 ### A. Two static routes, same AD
 - __Prediction:__ Both routes to 192.168.3.0/24 would be installed, since neither has a different AD
 - __Result:__
-```
-R1#show ip route static 
-S    192.168.3.0/24 [1/0] via 10.0.12.2
+  ```
+  R1#show ip route static 
+  S    192.168.3.0/24 [1/0] via 10.0.12.2
                     [1/0] via 10.0.13.2
-```
+  ```
 - __Cause:__ Same prefix and same AD (1), so IOS installs both and splits traffic between them.
 
 ### B. Floating static route (AD 200)
