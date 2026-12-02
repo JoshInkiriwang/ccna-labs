@@ -47,4 +47,4 @@ Understand how static and floating static routes behaves, and what they cannot d
 - **Result: **
 - **Result: **
 
-Configs are in '/configs' (sanitized).
+Configs are in ![/configs](/01-static-floating-routes/configs) (sanitized).
