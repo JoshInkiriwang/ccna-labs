@@ -51,8 +51,16 @@ Understand how static and floating static routes behaves, and what they cannot d
   
 ### D. Asymmetric routing and blackhole
 - __Setup:__ R1 and R3 each use R2 as the primary path (AD 1), and the direct R1-R3 link as a floating backup (AD 200). R2 has static routes to both LANs. Gi0/0 on R1 is shutdown.
-- **Cause: **
-- **How I read it: **
+- __D1. R3 with two routes of equal AD (no floating route)__
+- __Prediction:__
+- __Result:__ Ping from PC1 to PC3 alternated between replies and timeouts:
+```
+Reply from 192.168.3.2: bytes=32 time<1ms TTL=126
+Request timed out.
+Reply from 192.168.3.2: bytes=32 time<1ms TTL=126
+Request timed out.
+```
+- __Cause:__ R3 had two AD 1 routes back to 192.168.1.0/24 and split replies between them. The replies sent through R2 were dropped because R2 had lost its route to R1
 
 ### Mistakes I made
 - **Result: **
