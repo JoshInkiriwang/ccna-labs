@@ -1,0 +1,19 @@
+hostname R3
+!
+interface GigabitEthernet0/0
+ description R3 Gi0/0 - R2 Gi1/0
+ ip address 10.0.23.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0
+ description R3 Gi1/0 - R1 Gi1/0
+ ip address 10.0.13.2 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet2/0
+ description to workstations
+ ip address 192.168.3.1 255.255.255.0
+ duplex auto
+ speed auto
