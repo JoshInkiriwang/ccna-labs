@@ -29,10 +29,16 @@ R1#show ip route static
 S    192.168.3.0/24 [1/0] via 10.0.12.2
                     [1/0] via 10.0.13.2
 ```
+- __Cause:__ Same prefix and same AD (1), so IOS installs both and splits traffic between them.
 
 ### B. Floating static route (AD 200)
-- **Prediction: **
-- **Result: **
+- __Prediction:__ Only the route via 10.0.12.2 would appear. The AD 200 route would stay hidden
+- __Result:__
+  ```
+  R1#show ip route static 
+  S    192.168.3.0/24 [1/0] via 10.0.12.2
+  ```
+- __Cause:__ The floating route has a higher AD, so it is only installed if the primary route disappears.
 
 ### C. Failover (shut Gi0/0 on R1)
 - **Prediction: **
